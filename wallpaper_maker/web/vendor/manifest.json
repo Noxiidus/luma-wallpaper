@@ -1,0 +1,75 @@
+{
+  "package": "three",
+  "version": "0.181.2",
+  "source": "https://cdn.jsdelivr.net/npm/three@0.181.2/",
+  "files": {
+    "three.module.js": {
+      "source": "build/three.module.js",
+      "sha256": "1bb0b770bac5da2b59b21aa5fff4c547eeb864d4e408e4c36fbc6ced1dce0e9e"
+    },
+    "three.core.js": {
+      "source": "build/three.core.js",
+      "sha256": "03fb6e9fa08628385a9096948593251ae473239c7039496d7c280cba73d84631"
+    },
+    "GLTFLoader.js": {
+      "source": "examples/jsm/loaders/GLTFLoader.js",
+      "sha256": "562af43448db451b81a2003b623869c61bb209d380862953ee91f83c6613b2e2"
+    },
+    "OrbitControls.js": {
+      "source": "examples/jsm/controls/OrbitControls.js",
+      "sha256": "c09a225ecb78715ca49481cc8d372031a85c381f8cee2a6f7a3f407c31d1bf46"
+    },
+    "TransformControls.js": {
+      "source": "examples/jsm/controls/TransformControls.js",
+      "sha256": "1631270b50be00333eecb54a2f71995ff882c0b86df1d4755fc77d1c905381cd"
+    },
+    "BufferGeometryUtils.js": {
+      "source": "examples/jsm/utils/BufferGeometryUtils.js",
+      "sha256": "248b3e8420bd3de805ca01845c1b0cc62aa2766f3c56bdcead265e306f8e715c"
+    },
+    "LICENSE": {
+      "source": "LICENSE",
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    "EffectComposer.js": {
+      "source": "examples/jsm/postprocessing/EffectComposer.js",
+      "sha256": "f3e177dc1049ff1d1dbb49b89f18ebfe74041285e51fd7b1e484e53ed90adc65"
+    },
+    "RenderPass.js": {
+      "source": "examples/jsm/postprocessing/RenderPass.js",
+      "sha256": "17422110826e2d5bfb68aa275174db73488aa79beb5d35defdbd1a1efba55c20"
+    },
+    "UnrealBloomPass.js": {
+      "source": "examples/jsm/postprocessing/UnrealBloomPass.js",
+      "sha256": "a67928eb859a28422d4a99e4138a05f1c663746a494ced76654397932fe5ac3a"
+    },
+    "ShaderPass.js": {
+      "source": "examples/jsm/postprocessing/ShaderPass.js",
+      "sha256": "a184658f4e6f21f6d8f16e9ad22b13e06622f51e4fefe63a7b08883a5368d5f8"
+    },
+    "Pass.js": {
+      "source": "examples/jsm/postprocessing/Pass.js",
+      "sha256": "9d4db16199e0a742f289535cd755904e6063cdda114e0a1972ddff082875cb00"
+    },
+    "OutputPass.js": {
+      "source": "examples/jsm/postprocessing/OutputPass.js",
+      "sha256": "1a30b9240e188099344128dd2299ea3371b3f1df348d43ddd1c3dab56b4ed6b3"
+    },
+    "MaskPass.js": {
+      "source": "examples/jsm/postprocessing/MaskPass.js",
+      "sha256": "7cd08eee9d5d6f5578beaddbdcbe9c384f6873810af27f22ab7db3ceeb127aa3"
+    },
+    "CopyShader.js": {
+      "source": "examples/jsm/shaders/CopyShader.js",
+      "sha256": "a33057d5ac91c43304c186ac0e8816e62bb2ed471d3a00ff3018dfd5c0389718"
+    },
+    "LuminosityHighPassShader.js": {
+      "source": "examples/jsm/shaders/LuminosityHighPassShader.js",
+      "sha256": "d9f5a20cbf15b6d9a4760609901469f23b2bdcb23d43c2bb087220655c4c22bf"
+    },
+    "OutputShader.js": {
+      "source": "examples/jsm/shaders/OutputShader.js",
+      "sha256": "353479f77a8d7e2629d49ccac9fc2f5dbfdda5442e0adf867b00377a2fcb0cb2"
+    }
+  }
+}

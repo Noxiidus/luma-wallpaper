@@ -1,0 +1,11 @@
+# Example scene
+
+Import `crimson-sakura.luma` from Luma's **Import** button. The portable bundle includes all three image assets and a 40-second scene with a forest background, an independent transparent Nezuko layer, rose glimmers, and 22 animated petals.
+
+The scene is designed for a 5120 × 1440 virtual desktop: a 2560 × 1440 monitor on the left and a bottom-aligned 2560 × 1080 monitor on the right. Choose **Span all displays** for this layout, or adjust the scene for your own displays.
+
+Select **Nezuko · move & resize** in the layer list. Drag in the preview to move her, or use **Position X**, **Position Y**, and **Scale**. The forest is a separate, locked layer; unlock it if you want to change its framing. Save to update an active wallpaper.
+
+The image layers have no cursor parallax or camera drift. Petals and glimmers animate. You can also disable mouse parallax globally in **Preferences**.
+
+The artwork is AI-generated fan art of Nezuko Kamado from *Demon Slayer*. The scene demonstrates importing artwork created with an external image-generation tool; Luma does not generate images itself.
