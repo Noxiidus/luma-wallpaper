@@ -5,11 +5,12 @@
 <h1 align="center">Luma Wallpaper Studio</h1>
 
 <p align="center"><strong>Your space, in motion.</strong><br>
-Animated Linux wallpapers. An editable scene builder. An MCP connection for your AI agent.</p>
+Animated wallpapers for Linux and macOS. An editable scene builder. An MCP connection for your AI agent.</p>
 
 <p align="center">
   <img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-b8f4d0?style=flat-square&labelColor=17261f">
   <img alt="Linux X11" src="https://img.shields.io/badge/desktop-Linux%20%2F%20X11-b8f4d0?style=flat-square&labelColor=17261f">
+  <img alt="macOS" src="https://img.shields.io/badge/desktop-macOS-b8f4d0?style=flat-square&labelColor=17261f">
   <img alt="Python 3.11 or newer" src="https://img.shields.io/badge/Python-3.11%2B-b8f4d0?style=flat-square&labelColor=17261f">
   <img alt="MCP enabled" src="https://img.shields.io/badge/AI-MCP-b8f4d0?style=flat-square&labelColor=17261f">
 </p>
@@ -28,7 +29,7 @@ Animated Linux wallpapers. An editable scene builder. An MCP connection for your
 
 Luma turns layered artwork, animated effects, videos, and real-time 3D scenes into live desktop wallpapers. Build a scene by hand, ask an AI agent to create one through MCP, or combine both. Everything is saved in a local library you can edit and export.
 
-**Desktop playback is built for X11 and tested on Zorin GNOME.** On Wayland, the editor and fullscreen preview work, but desktop wallpaper integration is not implemented. Luma is an independent project inspired by Wallpaper Engine; it does not import Wallpaper Engine or Steam Workshop projects.
+**Desktop playback is built for X11 (tested on Zorin GNOME) and macOS.** On Wayland, the editor and fullscreen preview work, but desktop wallpaper integration is not implemented. Luma is an independent project inspired by Wallpaper Engine; it does not import Wallpaper Engine or Steam Workshop projects.
 
 ## Make the desktop yours
 
@@ -58,7 +59,7 @@ Create a scene from primitives or import a GLB model, then adjust lights, materi
 
 ## Get started
 
-You need **Linux, Python 3.11+**, and an **X11 session** for desktop playback. A GPU/driver with **WebGL2** support is required for 3D scenes. Python 3.12 is the tested interpreter.
+You need **Python 3.11+** and either **Linux with an X11 session** or **macOS 12+** for desktop playback. A GPU/driver with **WebGL2** support is required for 3D scenes. Python 3.12 is the tested interpreter.
 
 ```bash
 git clone https://github.com/gazsopatrik/luma-wallpaper.git
@@ -72,6 +73,18 @@ The installer creates a local Python environment and adds Luma to your applicati
 1. Pick one of the four 2D or two 3D starter scenes, or create your own.
 2. Select **Span all displays**, **Repeat on all displays**, or a specific monitor.
 3. Click **Set as wallpaper**.
+
+### macOS
+
+The same commands work on macOS. If `python3` is older than 3.11 (for example Apple's bundled Python), install a newer one and point the installer at it:
+
+```bash
+brew install python@3.12
+LUMA_PYTHON=python3.12 ./scripts/install.sh
+./run.sh
+```
+
+The installer adds **Luma Wallpaper Studio** to `~/Applications`, so it appears in Launchpad and Spotlight. Wallpapers sit behind your Finder desktop icons on every Space, clicks pass through to Finder, and the system wallpaper underneath is left unchanged. The tray icon lives in the menu bar, and *Start in the tray when I sign in* installs a LaunchAgent in `~/Library/LaunchAgents`. Your library is stored in `~/Library/Application Support/luma-wallpaper`.
 
 Closing the editor leaves wallpapers running in the tray. **Quit Luma** stops playback and reveals your original desktop wallpaper. Autostart is optional.
 
@@ -115,6 +128,7 @@ Agents can read the scene schema, import local artwork and models, author 2D and
 | Zorin GNOME / X11 | Tested desktop integration, including mixed-size dual monitors |
 | Other X11 desktops | Not yet tested; behavior depends on the window manager |
 | Wayland | Editor and fullscreen preview; no desktop integration yet |
+| macOS 12+ (Apple silicon and Intel) | Desktop integration behind Finder icons on all Spaces, multi-monitor, menu-bar tray, LaunchAgent autostart. Tested on Apple silicon |
 | Images and video | PNG/JPG/WebP and muted looping video; VP8/VP9 WebM is recommended because codecs depend on Qt |
 | 3D models | Self-contained, uncompressed GLB 2.0 with embedded standard image textures |
 | Wallpaper Engine / Workshop | No project-format or Workshop compatibility |
@@ -132,6 +146,6 @@ Luma uses **Python · PySide6 / Qt WebEngine · Three.js · SQLite · MCP**. Web
 
 Desktop, input, spanning, and 3D integration checks are available in [`scripts/`](scripts/). They require a graphical session and briefly create test windows. [Development and verification →](docs/guide.md#development-and-verification)
 
-Bug reports are welcome through [GitHub Issues](https://github.com/gazsopatrik/luma-wallpaper/issues). Include your distribution, desktop environment, X11/Wayland session, GPU, and steps to reproduce.
+Bug reports are welcome through [GitHub Issues](https://github.com/gazsopatrik/luma-wallpaper/issues). Include your OS (distribution and desktop environment, or macOS version), X11/Wayland session on Linux, GPU, and steps to reproduce.
 
 Three.js and its bundled addons retain their [MIT license](wallpaper_maker/web/vendor/LICENSE). This project is not affiliated with Wallpaper Engine or the owners of the characters shown in the example artwork.

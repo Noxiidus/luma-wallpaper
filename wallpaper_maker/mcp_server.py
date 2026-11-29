@@ -4,7 +4,7 @@ from mcp.server.fastmcp import FastMCP
 from .models import Scene, Layer, World3D, Object3D, SPAN_MONITOR, uid
 from .store import Store
 
-server = FastMCP("Luma Wallpaper Studio", instructions="Create layered animated wallpapers for Linux. Read luma://schema first. Coordinates are percentages, layer order is back-to-front. Import local media before referencing its asset ID. Read current revisions before updating scenes. Changes to assigned scenes appear live in the running desktop app. Applying wallpapers requires the desktop app to be running.")
+server = FastMCP("Luma Wallpaper Studio", instructions="Create layered animated wallpapers for Linux and macOS desktops. Read luma://schema first. Coordinates are percentages, layer order is back-to-front. Import local media before referencing its asset ID. Read current revisions before updating scenes. Changes to assigned scenes appear live in the running desktop app. Applying wallpapers requires the desktop app to be running.")
 
 
 @server.tool()
@@ -88,8 +88,8 @@ def apply_wallpaper(scene_id: str, monitor: str = "all") -> dict:
     """Apply a scene to a monitor, 'all' to repeat it on each monitor, or 'span' for one continuous wallpaper across the virtual desktop."""
     store = Store()
     status = store.status()
-    if not status.get("running") or status.get("session") != "x11":
-        raise ValueError("Start luma-wallpaper in your X11 desktop session first")
+    if not status.get("running") or status.get("session") not in {"x11", "macos"}:
+        raise ValueError("Start luma-wallpaper in your X11 or macOS desktop session first")
     names = [item["name"] for item in status["monitors"]]
     if monitor == "span":
         if "span" not in status.get("capabilities", []):
@@ -139,7 +139,7 @@ Read get_scene before update_scene to retain fields and the current revision. A 
 
 @server.prompt()
 def design_wallpaper(brief: str) -> str:
-    return f"Design a polished animated Linux wallpaper for this brief: {brief}. Read luma://schema and luma://guide, inspect existing scenes, then use create_scene. Use a restrained palette, layered depth, subtle motion, and readable negative space for desktop icons. Describe the created scene ID. Apply it only if the user requested desktop activation."
+    return f"Design a polished animated desktop wallpaper for this brief: {brief}. Read luma://schema and luma://guide, inspect existing scenes, then use create_scene. Use a restrained palette, layered depth, subtle motion, and readable negative space for desktop icons. Describe the created scene ID. Apply it only if the user requested desktop activation."
 
 
 @server.resource("luma://3d-guide")

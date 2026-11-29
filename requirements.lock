@@ -40,3 +40,6 @@ typing-inspection==0.4.5
 typing_extensions==4.16.0
 uvicorn==0.55.0
 wheel==0.48.0
+pyobjc-core==13.1; sys_platform == 'darwin'
+pyobjc-framework-Cocoa==13.1; sys_platform == 'darwin'
+pyobjc-framework-Quartz==13.1; sys_platform == 'darwin'

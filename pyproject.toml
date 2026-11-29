@@ -5,9 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "luma-wallpaper"
 version = "0.2.0"
-description = "Linux live wallpaper studio with an agent-ready MCP scene API"
+description = "Live wallpaper studio for Linux and macOS with an agent-ready MCP scene API"
 requires-python = ">=3.11"
-dependencies = ["PySide6>=6.8,<7", "mcp>=1.20,<2", "pydantic>=2.10,<3"]
+dependencies = [
+    "PySide6>=6.8,<7",
+    "mcp>=1.20,<2",
+    "pydantic>=2.10,<3",
+    "pyobjc-framework-Cocoa>=10; sys_platform == 'darwin'",
+    "pyobjc-framework-Quartz>=10; sys_platform == 'darwin'",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

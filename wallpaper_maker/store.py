@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import sys
 import tempfile
 import time
 import zipfile
@@ -15,6 +16,14 @@ from .gltf import validate_glb
 
 ASSET_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".webm", ".mkv", ".ogv", ".glb"}
 MAX_ASSET_BYTES = 256 * 1024 * 1024
+
+
+def default_data_home() -> Path:
+    if "XDG_DATA_HOME" in os.environ:
+        return Path(os.environ["XDG_DATA_HOME"])
+    if sys.platform == "darwin":
+        return Path.home() / "Library/Application Support"
+    return Path.home() / ".local/share"
 
 
 class ConflictError(ValueError):
@@ -30,7 +39,7 @@ def scene_assets(scene: Scene) -> set[str]:
 
 class Store:
     def __init__(self, root: str | Path | None = None):
-        self.root = Path(root or os.environ.get("LUMA_DATA_DIR") or Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "luma-wallpaper").expanduser().resolve()
+        self.root = Path(root or os.environ.get("LUMA_DATA_DIR") or default_data_home() / "luma-wallpaper").expanduser().resolve()
         self.assets = self.root / "assets"
         self.assets.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
