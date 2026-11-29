@@ -38,3 +38,31 @@ for(const button of document.querySelectorAll('[data-copy]'))button.addEventList
   catch{const range=document.createRange();range.selectNodeContents(source);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent='Text selected. Press Ctrl+C (or Command+C) to copy.';}
   clearTimeout(statusTimer);statusTimer=setTimeout(()=>{status.textContent='';},4000);
 });
+
+// Decorative motion is independent of the cursor and never receives input.
+const petalField=document.querySelector('#petal-field');
+const petalToggle=document.querySelector('#petal-toggle');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let petalsPaused=false;
+try{petalsPaused=localStorage.getItem('luma-petals-paused')==='true';}catch{}
+let seed=291126;
+const petalRandom=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+for(let i=0;i<24;i++){
+  const petal=document.createElement('span');petal.className='sakura-petal';
+  const values={'--left':`${petalRandom()*100}%`,'--size':`${21+petalRandom()*25}px`,'--duration':`${20+petalRandom()*18}s`,'--delay':`${-petalRandom()*40}s`,'--turn':`${petalRandom()*360}deg`,'--opacity':`${.22+petalRandom()*.3}`,'--sway':`${-50+petalRandom()*100}px`,'--drift':`${-110+petalRandom()*220}px`};
+  for(const [key,value] of Object.entries(values))petal.style.setProperty(key,value);
+  petalField.append(petal);
+}
+function updatePetals(){
+  const reduced=reducedMotion.matches;
+  petalField.classList.toggle('is-paused',petalsPaused||reduced);
+  petalField.classList.toggle('is-suspended',document.hidden);
+  petalToggle.hidden=false;petalToggle.disabled=reduced;
+  petalToggle.setAttribute('aria-pressed',String(petalsPaused||reduced));
+  petalToggle.textContent=reduced?'Motion reduced':petalsPaused?'Resume petals':'Pause petals';
+  petalToggle.title=reduced?'Follows your device’s reduced-motion preference':'Pause or resume the falling cherry-blossom petals';
+}
+petalToggle.addEventListener('click',()=>{petalsPaused=!petalsPaused;try{localStorage.setItem('luma-petals-paused',String(petalsPaused));}catch{}updatePetals();});
+reducedMotion.addEventListener('change',updatePetals);
+document.addEventListener('visibilitychange',updatePetals);
+updatePetals();

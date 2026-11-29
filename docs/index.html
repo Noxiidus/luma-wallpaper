@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101715">
+  <meta name="theme-color" content="#14090f">
   <meta name="description" content="Luma Wallpaper Studio brings editable 2D and 3D live wallpapers to Linux, with multi-monitor spanning and an MCP server for AI scene creation.">
   <meta property="og:title" content="Luma Wallpaper Studio — Your space, in motion.">
   <meta property="og:description" content="Build a scene. Bring it to your desktop. A Linux wallpaper studio with 2D, 3D, and AI agent support.">
@@ -12,11 +12,13 @@
   <meta property="og:image" content="https://gazsopatrik.github.io/luma-wallpaper/images/crimson-sakura-desktop.png">
   <link rel="canonical" href="https://gazsopatrik.github.io/luma-wallpaper/">
   <link rel="icon" type="image/svg+xml" href="images/luma.svg">
-  <link rel="stylesheet" href="site/style.css">
-  <script src="site/app.js" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=sakura-1">
+  <script src="site/app.js?v=sakura-1" defer></script>
   <title>Luma Wallpaper Studio — Your space, in motion.</title>
 </head>
 <body>
+  <div class="sakura-backdrop" aria-hidden="true"></div>
+  <div class="petal-field" id="petal-field" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="header wrap">
     <a class="brand" href="#" aria-label="Luma home"><img src="images/luma.svg" alt="" width="42" height="42"><span>Luma<small>WALLPAPER STUDIO</small></span></a>
@@ -24,7 +26,7 @@
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-top"><p class="eyebrow">YOUR SPACE, IN MOTION</p><span class="version">v0.2.0 · Linux / X11</span></div>
+      <div class="hero-top"><p class="eyebrow">YOUR SPACE, IN MOTION</p><div class="hero-controls"><button type="button" class="petal-toggle" id="petal-toggle" aria-pressed="false" hidden>Pause petals</button><span class="version">v0.2.0 · Linux / X11</span></div></div>
       <div class="hero-copy"><h1 id="hero-title">Make a little<br><em>atmosphere.</em></h1><div class="hero-side"><p>A wallpaper that feels alive.<br>A scene you can make your own.</p><p class="muted">Build with layers, explore in 3D, or invite your AI agent into the studio.</p><div class="actions"><a class="button primary" href="#install">Install Luma</a><a class="text-link" href="https://github.com/gazsopatrik/luma-wallpaper">Explore the code</a></div></div></div>
       <figure class="hero-image"><div class="image-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>A little atmosphere, on a real Linux desktop.</span><span class="image-tag">CRIMSON SAKURA</span></div><img src="images/crimson-sakura-desktop.png" width="2558" height="1439" alt="Crimson Sakura wallpaper running on a Zorin Linux desktop, with Luma's scene builder open" fetchpriority="high"><figcaption><span>Dark crimson skies. Pink blossoms. Your desktop.</span><span>Screenshot by Gazsó Patrik</span></figcaption></figure>
       <div class="essentials"><div><strong>2D + 3D</strong><span>One editable scene library</span></div><div><strong>Across your displays</strong><span>Span, repeat, or set each one</span></div><div><strong>Local, with room for AI</strong><span>Your files. Your agent. Your scene.</span></div></div>
