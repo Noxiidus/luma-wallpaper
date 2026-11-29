@@ -108,10 +108,20 @@ def fullscreen_active() -> bool:
         return False
 
 
-def on_battery() -> bool:
-    for supply in Path("/sys/class/power_supply").glob("*"):
+def on_battery(root: Path = Path("/sys/class/power_supply")) -> bool:
+    """True when a system battery is discharging.
+
+    Wireless mice, keyboards, and game pads also appear here as batteries;
+    the kernel marks them scope=Device, and they must not pause a desktop PC.
+    """
+    for supply in root.glob("*"):
         try:
-            if (supply / "type").read_text().strip() == "Battery" and (supply / "status").read_text().strip() == "Discharging":
+            if (supply / "type").read_text().strip() != "Battery":
+                continue
+            scope = supply / "scope"
+            if scope.exists() and scope.read_text().strip() == "Device":
+                continue
+            if (supply / "status").read_text().strip() == "Discharging":
                 return True
         except OSError:
             pass
