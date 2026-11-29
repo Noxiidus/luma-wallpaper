@@ -92,7 +92,10 @@ class Wallpaper(QMainWindow):
         self.web = view(self)
         self.setCentralWidget(self.web)
         self.setGeometry(span_geometry if self.spanning else screen.geometry())
-        if not preview:
+        if not preview and not desktop.IS_MAC:
+            # X11 window type must be set before mapping. On macOS, creating
+            # the native window this early makes Qt replace it when the web
+            # view's surface initialises, leaving a duplicate NSWindow behind.
             desktop.set_desktop_window(int(self.winId()))
         self.web.loadFinished.connect(self.loaded)
         self.web.load(QUrl.fromLocalFile(str(WEB / "player.html")))
@@ -199,8 +202,8 @@ class Bridge(QObject):
                 Path(path).write_bytes(base64.b64decode(data.split(",", 1)[1], validate=True))
             return path
         if action == "apply":
-            if desktop.session_type() != "x11":
-                raise ValueError("Live desktop embedding currently requires an X11 session. The editor and fullscreen preview work on Wayland.")
+            if not desktop.live_supported():
+                raise ValueError(desktop.unsupported_message())
             names = [m["name"] for m in c.monitors()]
             monitors = [SPAN_MONITOR] if p["monitor"] == "span" else names if p["monitor"] == "all" else [p["monitor"]]
             if not names or (monitors != [SPAN_MONITOR] and any(m not in names for m in monitors)):
@@ -289,7 +292,8 @@ class Controller(QObject):
         self.tray.show()
         self.timer = QTimer(self); self.timer.timeout.connect(self.sync); self.timer.start(1500)
         self.pointer_timer = QTimer(self); self.pointer_timer.timeout.connect(self.pointer); self.pointer_timer.start(50)
-        QDBusConnection.sessionBus().connect("org.gnome.ScreenSaver", "/org/gnome/ScreenSaver", "org.gnome.ScreenSaver", "ActiveChanged", self, SLOT("screen_locked(bool)"))
+        if not desktop.IS_MAC:
+            QDBusConnection.sessionBus().connect("org.gnome.ScreenSaver", "/org/gnome/ScreenSaver", "org.gnome.ScreenSaver", "ActiveChanged", self, SLOT("screen_locked(bool)"))
         app.screenRemoved.connect(lambda screen: self.sync())
         app.screenAdded.connect(lambda screen: self.sync())
         app.aboutToQuit.connect(self.cleanup)
@@ -347,6 +351,9 @@ class Controller(QObject):
                     if window.ready:
                         window.web.page().runJavaScript("player.pointer={x:0,y:0};player.draw()")
             self.mouse_parallax = settings.mouse_parallax
+            polled_lock = desktop.screen_locked()
+            if polled_lock is not None:
+                self.locked = polled_lock
             signature = (tuple(settings.playlist), settings.playlist_minutes)
             if signature != self.playlist_signature:
                 self.playlist_signature = signature; self.playlist_time = time.monotonic(); self.playlist_index = -1
@@ -357,7 +364,7 @@ class Controller(QObject):
             self.pause_reason = "manual" if settings.paused else "screen locked" if self.locked else "battery power" if settings.pause_battery and desktop.on_battery() else "fullscreen application" if settings.pause_fullscreen and self.wallpapers and desktop.fullscreen_active() else ""
             screens = {screen.name(): screen for screen in self.app.screens()}
             spanning = SPAN_MONITOR in settings.assignments
-            desired = ({SPAN_MONITOR: settings.assignments[SPAN_MONITOR]} if spanning and screens else {name: sid for name, sid in settings.assignments.items() if name in screens}) if desktop.session_type() == "x11" else {}
+            desired = ({SPAN_MONITOR: settings.assignments[SPAN_MONITOR]} if spanning and screens else {name: sid for name, sid in settings.assignments.items() if name in screens}) if desktop.live_supported() else {}
             bounds = display_bounds(screens.values())
             for name in list(self.wallpapers):
                 if name not in desired:
@@ -390,7 +397,7 @@ def main():
     import ctypes
     for library in (Path(__file__).resolve().parent.parent / ".runtime/usr/lib").glob("*/libxcb-cursor.so.0"):
         ctypes.CDLL(str(library), mode=ctypes.RTLD_GLOBAL)
-    parser = argparse.ArgumentParser(description="Luma Wallpaper Studio — Linux live wallpapers and scene editor")
+    parser = argparse.ArgumentParser(description="Luma Wallpaper Studio — live wallpapers and scene editor for Linux and macOS")
     parser.add_argument("--tray", action="store_true", help="Start minimized; restore saved wallpapers")
     parser.add_argument("--data-dir", help="Override scene library location")
     parser.add_argument("--scene", help="Open a saved scene ID in the studio")
@@ -398,6 +405,16 @@ def main():
     args = parser.parse_args()
     if args.data_dir:
         os.environ["LUMA_DATA_DIR"] = str(Path(args.data_dir).resolve())
+    if desktop.IS_MAC:
+        # Run from a venv the process belongs to Python.app; name the menu bar
+        # and Dock entry after Luma instead. Must happen before QApplication.
+        try:
+            from Foundation import NSBundle
+            bundle = NSBundle.mainBundle()
+            info = bundle.localizedInfoDictionary() or bundle.infoDictionary()
+            info["CFBundleName"] = "Luma Wallpaper Studio"
+        except Exception:
+            pass
     app = QApplication(sys.argv[:1])
     app.setApplicationName("Luma Wallpaper Studio")
     app.setDesktopFileName("luma-wallpaper")
